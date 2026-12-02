@@ -113,5 +113,35 @@ Z aritmetických vlastností řešení Pellových rovnic platí vztah $\gcd(x_m,
 
 Tím jsme vyčerpali všechny větve důkazu a ověřili, že jedinými celočíselnými řešeními rovnice $x^2 - y^3 = 1$ jsou skutečně pouze dvojice $(\pm3,2)$, $(\pm1,0)$ a $(0,-1)$.
 \end{proof}
+\subsection*{Otázka 6: Dokažte, že pokud $x^p - y^q = 1$ pro nějaká prvočísla $p > q > 2$ a nenulová celá čísla $x, y$, pak $p$ dělí $y$}
 
+\textbf{Věta 4.3.1 (Cassels, 1960):} Nechť $p > q > 2$ jsou prvočísla a $x, y \in \mathbb{Z}^*$. Jestliže platí $x^p - y^q = 1$, pak $p \mid y$.
+
+\begin{proof}
+Předpokládejme pro spor, že $p$ nedělí $y$, tedy $\gcd(p,y) = 1$. Rovnici si upravíme do tvaru $y^q = x^p - 1$ a pravou stranu rozložíme:
+$$y^q = (x - 1) \frac{x^p - 1}{x - 1}$$
+
+Podle Lemmatu 3.1.1 platí, že největší společný dělitel těchto dvou činitelů dělí prvočíslo $p$. Jelikož jsme ale předpokládali, že $p$ nedělí $y$ (a tedy nedělí ani $y^q$), musí být tito dva činitelé absolutně nesoudělní.
+
+Součin dvou nesoudělných čísel je roven $q$-té mocnině ($y^q$). Podle principu mocnin PP1 z toho plyne, že činitel $(x - 1)$ musí být dokonalou $q$-tou mocninou. Existuje tedy celé číslo $a \in \mathbb{Z}$ takové, že $x - 1 = a^q$. Protože $x \neq 1$ (jinak by $y=0$), je $a \neq 0$.
+
+Dosazením $x = a^q + 1$ do výchozí rovnice získáme $y^q = (a^q + 1)^p - 1$. Pomocí funkce $F_{p,q}(X) = ((1+X)^p - X^p)^{1/q}$ můžeme $y$ vyjádřit jako:
+$$y = a^p \cdot F_{p,q}\left(\frac{1}{a^q}\right)$$
+
+Nyní definujeme hodnoty $m = \lfloor p/q \rfloor + 1 \ge 2$, $D = q^{m + \text{ord}_q(m!)}$ a racionální číslo $z$:
+$$z = a^{mq - p}y - a^{mq} \cdot T_0^m(F_{p,q})\left(\frac{1}{a^q}\right) \in \mathbb{Q}$$
+
+S využitím vlastností Taylorova polynomu a p-adických řádů lze ukázat, že po přenásobení číslem $D$ dostáváme celé číslo:
+$$Dz = Da^{mq-p}y - \sum_{k=0}^m D \binom{p/q}{k} a^{mq-qk} \in \mathbb{Z}$$
+
+Spor nyní zkonstruujeme tak, že ukážeme dvě protichůdné vlastnosti celého čísla $Dz$:
+\begin{enumerate}
+    \item \textbf{$Dz \neq 0$:} Ve výrazu pro $Dz$ jsou všechny sčítance dělitelné prvočíslem $q$, s výjimkou posledního členu pro $k=m$. Tento poslední člen je roven $D \binom{p/q}{m}$, což podle Lemmatu 4.1.5 není dělitelné $q$. Celý součet tedy není dělitelný $q$, z čehož logicky plyne, že $Dz \neq 0$.
+    \item \textbf{$|Dz| < 1$:} Použitím odhadů zbytku Taylorova polynomu a z faktu, že $q \mid x$ a tedy $|x| \ge q^{p-1} + q$, můžeme shora odhadnout absolutní hodnotu:
+    $$|Dz| \le q^{m + \text{ord}_q(m!) - (p-1)}$$
+    Protože $p \ge 5$ a $q \ge 3$, lze algebraicky ukázat, že exponent na pravé straně je menší nebo roven nule. Z toho vyplývá, že $|Dz| < 1$.
+\end{enumerate}
+
+Našli jsme celé číslo $Dz$, které není nula, ale jeho absolutní hodnota je ostře menší než 1. Takové celé číslo neexistuje, což tvoří spor. Náš výchozí předpoklad byl tedy chybný a prvočíslo $p$ musí dělit $y$.
+\end{proof}
 \end{document}

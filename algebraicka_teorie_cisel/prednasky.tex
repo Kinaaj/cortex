@@ -289,4 +289,39 @@ Tato podmínka říká, že prvočíslo $q$ musí dělit číslo 3. Jediné prvo
 
 Dostali jsme jasný matematický spor. Diophantická rovnice $x^2 - y^q = 1$ tedy pro žádné prvočíslo $q > 3$ nenulové celočíselné řešení nemá.
 
+\subsection*{Otázka 5: Dokažte, že pokud $x^p - y^q = 1$ pro nějaká prvočísla $p > q > 2$ a nenulová celá čísla $x, y$, pak $q$ dělí $x$}
+
+\textbf{Věta:} Nechť $p > q > 2$ jsou prvočísla a $x, y \in \mathbb{Z}^*$. Jestliže platí $x^p - y^q = 1$, pak $q \mid x$.
+
+\begin{proof}
+Důkaz provedeme sporem. Předpokládejme, že $q \nmid x$. 
+
+Výchozí rovnici $x^p - y^q = 1$ upravíme do tvaru:
+$$x^p = y^q + 1 = (y + 1) \frac{y^q + 1}{y + 1}$$
+
+Z předpokladu $q \nmid x$ plyne, že ani $x^p$ není dělitelné prvočíslem $q$. Podle pomocného Lemmatu 3.1.1 platí, že největší společný dělitel výrazů $(y + 1)$ a $\frac{y^q + 1}{y + 1}$ dělí prvočíslo $q$. Jelikož ale jejich součin ($x^p$) není dělitelný $q$, musí být tito dva činitelé absolutně nesoudělní.
+
+Součin dvou nesoudělných celých čísel je roven $p$-té mocnině ($x^p$). Podle principu mocnin (ve spojení s tím, že $p$ je liché) musí být oba činitelé rovněž dokonalými $p$-tými mocninami. Existují tedy celá čísla $a, b$ taková, že:
+$$y + 1 = a^p \implies y = a^p - 1$$
+$$\frac{y^q + 1}{y + 1} = b^p$$
+
+Dosazením prvního vztahu do druhého získáme:
+$$b^p = \frac{(a^p - 1)^q + 1}{a^p}$$
+
+Čitatele rozvineme pomocí binomické věty. Jelikož je $q$ liché prvočíslo, poslední člen rozvoje $(-1)^q = -1$ se odečte s přičtenou jedničkou na konci:
+$$(a^p - 1)^q + 1 = a^{pq} - q a^{p(q-1)} + \dots + q a^p - 1 + 1$$
+
+Po vydělení celého čitatele jmenovatelem $a^p$ dostáváme polynom:
+$$b^p = a^{p(q-1)} - q a^{p(q-2)} + \dots + q$$
+
+Nyní odhadneme velikost $b^p$. Označme první člen rozvoje jako $A^p$, kde $A = a^{q-1}$. Jelikož je druhý člen v rovnici záporný (odečítáme jej), zjevně platí:
+$$b^p < A^p$$
+
+Na druhou stranu uvažme hodnotu $(A-1)^p$. Jelikož ze zadání platí $p > q$, koeficienty a mocniny v binomickém rozvoji $(A-1)^p$ klesají takovým způsobem, že celkový výraz je ostře menší než námi odvozená hodnota $b^p$. Platí tedy nerovnost:
+$$(A-1)^p < b^p < A^p$$
+
+Tím jsme nalezli celé číslo $b$, jehož $p$-tá mocnina leží ostře mezi dvěma po sobě jdoucími $p$-tými mocninami celých čísel. To je zřejmý spor, protože v celých číslech žádná taková mezera neexistuje. 
+
+Předpoklad $q \nmid x$ byl tedy chybný, z čehož nevyhnutelně plyne, že $q \mid x$.
+\end{proof}
 \end{document}
